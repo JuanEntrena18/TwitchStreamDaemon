@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { createRequire } from 'module';
 import { randomBytes } from 'crypto';
-import type { VibeCvConfig } from '@streamdaemon/shared';
+import { parseAppEdition, getEditionCapabilities, type VibeCvConfig } from '@streamdaemon/shared';
 import { logger, redirectConsoleToLogger } from './logger.js';
 import {
   initVibeCvDetector,
@@ -98,6 +98,25 @@ const dataDir = isDev
 
 mkdirSync(dataDir, { recursive: true });
 process.env.DATA_DIR = dataDir;
+
+// ── Edition detection (standard | lite | beta) ───────────
+const editionFile = isDev
+  ? ''
+  : path.join(process.resourcesPath, 'app', 'extra', 'edition.txt');
+const editionFromDisk = editionFile && existsSync(editionFile)
+  ? readFileSync(editionFile, 'utf8').trim()
+  : '';
+const APP_EDITION = parseAppEdition(
+  process.env.STREAMDAEMON_EDITION ||
+  editionFromDisk ||
+  (app.getName().toLowerCase().includes('lite')
+    ? 'lite'
+    : app.getName().toLowerCase().includes('beta')
+      ? 'beta'
+      : 'standard'),
+);
+const EDITION_CAPS = getEditionCapabilities(APP_EDITION);
+process.env.STREAMDAEMON_EDITION = APP_EDITION;
 
 // ── Version migration: clear old data on version change ────
 const APP_VERSION = app.getVersion();
@@ -304,6 +323,7 @@ function createMainWindow() {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
+      backgroundThrottling: true,
     },
   });
 
@@ -414,6 +434,7 @@ function createOverlayWindow(urlOrChannel: string, isUrl: boolean, theme?: strin
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
+      backgroundThrottling: false,
     },
   });
 
@@ -489,6 +510,7 @@ function recreateOverlayWindow() {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
+      backgroundThrottling: false,
     },
   });
   overlayWindow.setAlwaysOnTop(true, 'screen-saver');
@@ -534,6 +556,7 @@ function openOverlaySettingsWindow() {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
+      backgroundThrottling: true,
     },
   });
   overlaySettingsWindow.loadURL(`${overlayBaseUrl}/overlay.html?mode=settings`);
@@ -958,7 +981,7 @@ function getInitialLoadingHtml(): string {
     <div class="top-bar"></div>
     <div class="header-row">
       <span class="eyebrow">CYBER HAUTE COUTURE · BROADCAST SUITE</span>
-      <span class="ver">v${APP_VERSION || '0.8.0'}</span>
+      <span class="ver">v${APP_VERSION || '0.8.2'}</span>
     </div>
     <div class="stage">
       <div class="orb-glow"></div>
@@ -1088,11 +1111,13 @@ function getInitialLoadingHtml(): string {
     loadMainAppUrl(backendPort);
   }
 
-  setVibeCvBackendOrigin(getBackendOrigin());
-  setupVibeDaemonHotkeys();
-  setInterval(() => { void setupVibeDaemonHotkeys(false); }, 60_000);
+  if (EDITION_CAPS.tabs.vibedaemon) {
+    setVibeCvBackendOrigin(getBackendOrigin());
+    setupVibeDaemonHotkeys();
+    setInterval(() => { void setupVibeDaemonHotkeys(false); }, 60_000);
 
-  initVibeCvDetector();
+    initVibeCvDetector();
+  }
 });
 
 app.on('window-all-closed', () => {

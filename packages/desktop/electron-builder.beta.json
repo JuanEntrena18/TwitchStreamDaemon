@@ -1,0 +1,28 @@
+{
+  "appId": "com.streamdaemon.beta",
+  "productName": "StreamDaemon Beta",
+  "electronVersion": "33.4.11",
+  "directories": {
+    "output": "dist-electron/beta",
+    "buildResources": "resources"
+  },
+  "asar": false,
+  "files": [
+    "dist/**/*",
+    "prisma/**/*",
+    "extra/**/*",
+    "!**/.env*"
+  ],
+  "win": {
+    "target": "nsis",
+    "icon": "resources/icon.ico",
+    "artifactName": "StreamDaemon-Beta-Setup-${version}.exe"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "uninstallDisplayName": "StreamDaemon Beta ${version}",
+    "deleteAppDataOnUninstall": false,
+    "include": "build/installer.nsh"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "appId": "com.streamdaemon.lite",
+  "productName": "StreamDaemon Lite",
+  "electronVersion": "33.4.11",
+  "directories": {
+    "output": "dist-electron/lite",
+    "buildResources": "resources"
+  },
+  "asar": false,
+  "files": [
+    "dist/**/*",
+    "prisma/**/*",
+    "extra/**/*",
+    "!extra/frontend/dist/sprites/**/*",
+    "!**/.env*"
+  ],
+  "win": {
+    "target": "nsis",
+    "icon": "resources/icon.ico",
+    "artifactName": "StreamDaemon-Lite-Setup-${version}.exe"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "uninstallDisplayName": "StreamDaemon Lite ${version}",
+    "deleteAppDataOnUninstall": false,
+    "include": "build/installer.nsh"
+  }
+}

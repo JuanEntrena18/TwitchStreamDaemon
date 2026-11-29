@@ -39,6 +39,7 @@ import { setupObs } from './obs/index.js';
 import { setupLayouts } from './layouts/index.js';
 import { setupVibeDaemon } from './vibe-daemon/index.js';
 import { setupYouTube } from './youtube/index.js';
+import { parseAppEdition, getEditionCapabilities } from '@streamdaemon/shared';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -123,6 +124,11 @@ export async function startServer(opts?: { port?: number; frontendDir?: string }
     }
   });
 
+  const edition = parseAppEdition(process.env.STREAMDAEMON_EDITION);
+  const editionCaps = getEditionCapabilities(edition);
+  const et = editionCaps.tabs;
+  logger.info({ edition, displayName: editionCaps.displayName }, 'Initializing StreamDaemon backend edition');
+
   await setupAuth(app);
   await setupYouTube(app);
   setupSocketIO(app);
@@ -138,32 +144,32 @@ export async function startServer(opts?: { port?: number; frontendDir?: string }
     setupEventSub(); 
     try { getIO().emit('auth:changed'); } catch {}
   });
-  setupPredictions(app);
-  setupTracker(app);
+  if (et.prediction) setupPredictions(app);
+  if (et.tracker) setupTracker(app);
   setupHud(app);
-  setupTimer(app);
-  setupScoreboard(app);
-  setupMod(app);
-  setupSubathon(app);
+  if (et.timer) setupTimer(app);
+  if (et.scoreboard) setupScoreboard(app);
+  if (et.mod) setupMod(app);
+  if (et.subathon) setupSubathon(app);
   setupActivity(app);
-  setupCommands(app);
-  setupChatTimers(app);
+  if (et.commands) setupCommands(app);
+  if (et.commands) setupChatTimers(app);
   setupFortnite(app);
   setupWow(app);
-  setupSecurity(app);
-  setupAlertSounds(app);
-  setupAvatars(app);
-  setupStreamAvatar(app);
-  setupKpi(app);
-  setupSpeedrun(app);
-  setupCalendar(app);
-  setupDiary(app);
-  setupAds(app);
+  if (et.security) setupSecurity(app);
+  if (et.alertsounds) setupAlertSounds(app);
+  if (et.avatars) setupAvatars(app);
+  if (et['stream-avatar']) setupStreamAvatar(app);
+  if (et.kpi) setupKpi(app);
+  if (et.speedrun) setupSpeedrun(app);
+  if (et.calendar) setupCalendar(app);
+  if (et.diary) setupDiary(app);
+  if (et.ads) setupAds(app);
   setupObs(app);
   setupLayouts(app);
-  setupVibeDaemon(app);
+  if (et.vibedaemon) setupVibeDaemon(app);
 
-  app.get('/health', async () => ({ status: 'ok', timestamp: Date.now() }));
+  app.get('/health', async () => ({ status: 'ok', edition, timestamp: Date.now() }));
 
   const initialPort = opts?.port ?? parseInt(config.PORT, 10);
   const tryPorts = [initialPort, initialPort + 1, initialPort + 2];

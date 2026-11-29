@@ -120,14 +120,20 @@ function loadSnapshots() {
   }
 }
 
+let saveSnapshotsTimer: ReturnType<typeof setTimeout> | null = null;
+
 function saveSnapshots() {
-  try {
-    if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+  if (saveSnapshotsTimer) return;
+  saveSnapshotsTimer = setTimeout(() => {
+    saveSnapshotsTimer = null;
     const data = Object.fromEntries(snapshots.entries());
-    fs.writeFileSync(SNAPSHOTS_FILE, JSON.stringify(data, null, 2));
-  } catch (e) {
-    console.error('Failed to save KPI snapshots:', e);
-  }
+    fs.promises
+      .mkdir(DATA_DIR, { recursive: true })
+      .then(() => fs.promises.writeFile(SNAPSHOTS_FILE, JSON.stringify(data, null, 2), 'utf-8'))
+      .catch((e) => {
+        console.error('Failed to save KPI snapshots:', e);
+      });
+  }, 3000);
 }
 
 export function recordSnapshot(

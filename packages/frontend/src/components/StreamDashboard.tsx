@@ -135,6 +135,16 @@ export function StreamDashboard({ channel }: { channel: string }) {
   const [showPreview, setShowPreview] = useState(true);
   const [previewMuted, setPreviewMuted] = useState(true);
   const [previewKey, setPreviewKey] = useState(0);
+  const [pageHidden, setPageHidden] = useState(
+    () => typeof document !== 'undefined' && document.visibilityState === 'hidden',
+  );
+
+  // Background Gaming Mode: suspend heavy Twitch/YouTube player iframes while window is minimized/hidden
+  useEffect(() => {
+    const onVis = () => setPageHidden(document.visibilityState === 'hidden');
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
 
   // Sync initial scope/target when auth loads
   const initializedDefaults = useRef(false);
@@ -999,7 +1009,7 @@ export function StreamDashboard({ channel }: { channel: string }) {
               </div>
             </div>
 
-            {showPreview && (
+            {showPreview && !pageHidden && (
               <>
                 {monitorMode === 'dual' ? (
                   <div className={s.monitorViewportDual}>

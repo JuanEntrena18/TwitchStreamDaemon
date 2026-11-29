@@ -1,0 +1,28 @@
+{
+  "appId": "com.streamdaemon.app",
+  "productName": "StreamDaemon",
+  "electronVersion": "33.4.11",
+  "directories": {
+    "output": "dist-electron/standard",
+    "buildResources": "resources"
+  },
+  "asar": false,
+  "files": [
+    "dist/**/*",
+    "prisma/**/*",
+    "extra/**/*",
+    "!**/.env*"
+  ],
+  "win": {
+    "target": "nsis",
+    "icon": "resources/icon.ico",
+    "artifactName": "StreamDaemon-Standard-Setup-${version}.exe"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "uninstallDisplayName": "StreamDaemon ${version}",
+    "deleteAppDataOnUninstall": false,
+    "include": "build/installer.nsh"
+  }
+}

@@ -6,16 +6,17 @@
 
 ### Production-Grade, Local-First Broadcast Suite for Twitch & YouTube Live Creators
 
-[![Version](https://img.shields.io/badge/Version-0.7.1-7c3aed?style=flat-square)](https://github.com/JuanEntrena18/StreamDaemon/releases)
+[![Version](https://img.shields.io/badge/Version-0.8.2-7c3aed?style=flat-square)](https://github.com/JuanEntrena18/StreamDaemon/releases)
+[![Editions](https://img.shields.io/badge/Editions-Standard_%7C_Lite_%7C_Beta-06b6d4?style=flat-square)](versions.md)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-2563eb?style=flat-square)](LICENSE)
 [![Platform: Windows](https://img.shields.io/badge/Platform-Windows_10%2F11-0078D4?style=flat-square&logo=windows&logoColor=white)](https://github.com/JuanEntrena18/StreamDaemon/releases)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![Twitch API](https://img.shields.io/badge/Twitch-EventSub_%26_IRC-9146FF?style=flat-square&logo=twitch&logoColor=white)](https://dev.twitch.tv)
 [![YouTube Live](https://img.shields.io/badge/YouTube_Live-Data_API_v3_%26_OAuth2-FF0033?style=flat-square&logo=youtube&logoColor=white)](https://developers.google.com/youtube/v3/live)
 
-**StreamDaemon** is a self-contained, open-source broadcast production platform built for Windows streamers. It combines **native Twitch + YouTube Live multistreaming**, **80+ real-time HTML5/WebGL overlays**, **direct OBS WebSocket v5 automation**, **gameplay-reactive Vibe Daemons**, **microphone-synced Live Avatars**, **interactive 2D physics chat avatars**, **anti-bot security**, and **deep channel analytics**—all running 100% locally on your machine with zero cloud subscriptions or recurring fees.
+**StreamDaemon** is a self-contained, open-source broadcast production platform built for Windows streamers—now available in **3 tailored editions (`Standard`, `Lite`, and `Beta`)**. It combines **native Twitch + YouTube Live multistreaming**, **130+ real-time HTML5/WebGL overlays** (including the new modular **Sun City · Miami 80s / GTA VI Sunset** suite), **direct OBS WebSocket v5 automation**, **Fortnite Cartoon Vibe Daemons**, **microphone-synced Live Avatars**, **interactive 2D physics chat avatars**, **anti-bot security**, and **deep multistream analytics**—all running 100% locally on your machine with zero cloud subscriptions or recurring fees.
 
-[**⬇ Download for Windows (.exe)**](https://github.com/JuanEntrena18/StreamDaemon/releases) · [**✨ Explore What's New in v0.7**](#-whats-new-in-v070) · [**🚀 Quick Start**](#-quick-start) · [**☕ Support Development**](https://buymeacoffee.com/jentrena)
+[**⬇ Download for Windows (.exe)**](https://github.com/JuanEntrena18/StreamDaemon/releases) · [**✨ Explore What's New in v0.8.2**](#-whats-new-in-v082) · [**📦 Editions (Standard / Lite / Beta)**](#-three-editions-standard-lite--beta) · [**🚀 Quick Start**](#-quick-start) · [**☕ Support Development**](https://buymeacoffee.com/jentrena)
 
 </div>
 
@@ -24,7 +25,8 @@
 ## 📑 Table of Contents
 
 - [Why StreamDaemon?](#-why-streamdaemon)
-- [What's New in v0.7.0](#-whats-new-in-v070)
+- [Three Editions: Standard, Lite & Beta](#-three-editions-standard-lite--beta)
+- [What's New in v0.8.2](#-whats-new-in-v082)
 - [Core Capabilities](#-core-capabilities)
 - [Quick Start (Windows)](#-quick-start)
 - [OBS Studio Integration & Overlay Catalog](#-obs-studio-integration--overlay-catalog)
@@ -60,7 +62,43 @@ Commercial streaming ecosystems frequently lock essential broadcast tools behind
 
 ---
 
-## ✨ What's New in v0.7.0
+## 📦 Three Editions: Standard, Lite & Beta
+
+StreamDaemon is now built from a single unified codebase into **three Windows editions**, allowing every creator to pick the exact footprint they need:
+
+| Edition | Installer Artifact | Included Modules | Best For |
+| :--- | :--- | :--- | :--- |
+| **StreamDaemon Standard** | `StreamDaemon-Standard-Setup-0.8.2.exe` | Full 26-module broadcast suite (Twitch + YouTube + OBS + KPIs + Avatars + Vibe Daemons + Security) | Daily streamers who want the complete all-in-one production studio. |
+| **StreamDaemon Lite** | `StreamDaemon-Lite-Setup-0.8.2.exe` | **Stream Manager**, **Full Unified Chat** (Twitch/YouTube, TTS, Cyan Chat, Transparent Window), **All Game Overlays** (130+ scenes & Drag & Drop), **Giveaways**, **Predictions**, **Ads**, and **Settings** *(excludes heavy WebGL/PixiJS, Recharts, Lip-Sync, and CV engines)* | Competitive gamers & low-RAM PCs seeking ultra-low CPU/RAM footprint without giving up chat or overlays. |
+| **StreamDaemon Beta** | `StreamDaemon-Beta-Setup-0.8.2.exe` | Everything in `Standard` + experimental features & isolated `userData` profile (`com.streamdaemon.beta`) | Early adopters testing upcoming features alongside their stable install. |
+
+---
+
+## ✨ What's New in v0.8.2
+
+Version **0.8.2** delivers a major leap in **performance optimization**, **multistream parity across Twitch & YouTube Live**, **modular overlays**, and **three dedicated editions**:
+
+### ⚡ Performance & Resource Optimization Engine
+- **Background Gaming Mode:** Automatically suspends embedded Twitch/YouTube Player `<iframe>` previews and throttles main dashboard rendering when minimized while gaming (saving **150–300 MB RAM** and up to **10% GPU**), while keeping transparent chat overlays and OBS Browser Sources running at 60 FPS.
+- **9× Lighter Fortnite HUD Scanner (Vibe CV):** Live HUD capture downscaled from `1920×1080` to `640×360` with adaptive 4-second backoff when Fortnite is closed and anti-false-positive lobby/desktop guards.
+- **Aggressive Code Splitting & Backend Deduplication:** Vendor chunk isolation (`vendor-react`, `vendor-motion`, `vendor-socket`, `vendor-recharts`, `vendor-pixi`) dropped the initial JS entry from **308 KB → 7 KB**, paired with a 4-second in-flight HUD cache and debounced async disk writes.
+
+### 🌴 New Modular Game Overlay: **Sun City** (GTA VI / Miami 80s Sunset)
+- **Editorial Vice Sunset Aesthetic:** Art Deco double-hairline frames, flamingo coral / golden amber / Ocean Drive turquoise palette, palm silhouettes, and a live **5-Star Hype Wanted Meter**.
+- **Full Drag & Drop (`?edit=true` + `SDLayout`) & 6 Separable OBS Widgets (`?widget=...`):** Telemetry (`TW` + `YT`), Session & Hype Card, Dual-Platform Radio Chat, Recent Follower Postcard, Sunset Lower-Third Info Bar, and Widescreen Postcard Alerts.
+
+### 📡 Broadcast Master Control Room (Stream Manager) & Multistream Analytics (KPIs)
+- **Full Twitch + YouTube Live Parity in Stream Manager:** Live `Multistream | Twitch | YouTube` telemetry strip, **Dual 50/50 Split-Screen Video Monitor**, direct YouTube Live broadcast detection/linking, unified & per-platform metadata editor (Title, Game/YouTube Category, Privacy, Description, Tags), and persisted cross-platform Activity Feed with built-in event simulator.
+- **Remodeled 8-Tab Analytics Suite (`Estadísticas`):** Low-quota YouTube Data API v3 channel & video analytics (views, likes, comments, engagement rate, historical channel views, YouTube Gaming global trends), real-time dual-platform audience graph (`TW` + `YT`), live Top Chatters leaderboard, interactive Post-Stream / Video Auditor, and Prime Time schedule intelligence.
+
+### 🪂 Fortnite Cartoon Vibe Daemons & Customizable Hotkeys
+- **Comic-Pop Fortnite UI & OBS Overlay:** Redesigned both the control panel and `vibe-daemon.html` in bold Fortnite cartoon style.
+- **Interactive Global Hotkey Recorder & Conflict Detector:** Customize global hotkeys for Kills, Deaths, and Victories with instant Windows re-registration and automatic conflict warnings against reserved StreamDaemon shortcuts (`Ctrl+Shift+T`, `Ctrl+K`, `Ctrl+1..9`, Speedrun keys).
+- **Fixed Streak & State Automation:** Kill streaks, victory streaks, TTS triggers, and exact trigger testing now fire reliably across Twitch and YouTube rooms.
+
+---
+
+### Previous Highlights (v0.7.0)
 
 Version **0.7.0** introduces full **YouTube Live & Simultaneous Multistream integration**, **modular OBS Browser Source widgets**, and a comprehensive studio UI/UX architecture:
 
@@ -151,7 +189,10 @@ Version **0.7.0** introduces full **YouTube Live & Simultaneous Multistream inte
 
 No coding or terminal setup required:
 
-1. Download the latest Windows installer (`StreamDaemon-Setup-0.7.1.exe`) from [**GitHub Releases**](https://github.com/JuanEntrena18/StreamDaemon/releases).
+1. Download the Windows installer for your preferred edition from [**GitHub Releases**](https://github.com/JuanEntrena18/StreamDaemon/releases):
+   - `StreamDaemon-Standard-Setup-0.8.2.exe` (Full Suite)
+   - `StreamDaemon-Lite-Setup-0.8.2.exe` (Ultra-Lightweight Edition)
+   - `StreamDaemon-Beta-Setup-0.8.2.exe` (Beta Channel)
 2. Run the installer and launch **StreamDaemon**.
 3. In the initial **Setup Wizard**, connect your **Twitch** account (via Device Code), your **YouTube Live** channel (via Quick API Key + `@handle` or Google OAuth 2.0), or **both** for simultaneous multistreaming.
 
@@ -194,10 +235,17 @@ npm run dev:desktop
 npm run dev
 ```
 
-#### 4. Build Production Windows Installer
+#### 4. Build Production Windows Installers (Standard, Lite & Beta)
 
 ```powershell
-npm run build:desktop
+# Build & package Standard edition
+npm run dist:standard
+
+# Build & package Lite edition (ultra-low footprint)
+npm run dist:lite
+
+# Build & package Beta edition
+npm run dist:beta
 ```
 
 ---
@@ -230,6 +278,7 @@ All overlays are accessible directly from the **Game Overlays** panel inside Str
 
 Each themed universe includes coordinated **Starting Soon**, **Gameplay HUD**, **Just Chatting**, **Be Right Back (BRB)**, **Stream Ending**, **Standalone Chat**, and **Alert** scenes:
 
+- **🌴 Sun City · Miami 80s / Vice Sunset (Full & 6 Modular Widgets):** GTA VI-inspired tropical sunset Art Deco HUD with 5-star Hype meter, Twitch/YouTube Radio Chat, postcard alerts, Drag & Drop editor, and 6 separable OBS widgets (`?widget=stream-stats|career-stats|chat|recent-follow|info-bar|alerts`).
 - **🌆 CyberPunk:** Glitch-framed neon overlays, AFK warning terminals, and vertical mobile scenes.
 - **🎯 Extraction:** Tactical squad comms, raid timers, and extraction telemetry.
 - **🔫 Fortnite (Full & 6 Modular Widgets):** Live Epic Games API stat HUDs, Victory Royale ending screens, cartoon/tactical layouts, and separable OBS widgets (`?widget=stats|uptime|chat|follower|infobar|alerts`).
@@ -286,6 +335,9 @@ StreamDaemon/
 
 | Initiative | Status |
 | :--- | :---: |
+| 📦 **v0.8.2 Three Editions (`Standard`, `Lite`, `Beta`) & Resource Optimization** | ✅ Completed |
+| 🌴 **v0.8.2 Sun City (GTA VI / Miami 80s) Modular Overlay** | ✅ Completed |
+| 📊 **v0.8.2 Full YouTube Parity in Stream Manager & 8-Tab Analytics Suite** | ✅ Completed |
 | 📺 **v0.7 YouTube Live & Simultaneous Multistream Integration** | ✅ Completed |
 | 🧩 **v0.7 Modular OBS Browser Source Widgets (`?widget=...`)** | ✅ Completed |
 | 🎨 **v0.6 Studio UI/UX & Visual Universe Deck** | ✅ Completed |

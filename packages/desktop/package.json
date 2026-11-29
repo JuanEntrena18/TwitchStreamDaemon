@@ -1,6 +1,6 @@
 {
   "name": "@streamdaemon/desktop",
-  "version": "0.8.0",
+  "version": "0.8.2",
   "description": "StreamDaemon — Open-source stream tools, forged for creators",
   "author": "Cyber Haute Couture",
   "private": true,
@@ -19,13 +19,13 @@
     "@streamdaemon/shared": "*",
     "better-sqlite3": "^11.0.0",
     "electron-log": "^5.4.4",
-    "electron-store": "^8.2.0",
-    "prisma": "^5.10.0"
+    "electron-store": "^8.2.0"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.0",
     "electron": "^33.0.0",
     "electron-builder": "^25.0.0",
+    "prisma": "^5.10.0",
     "typescript": "^5.4.0",
     "wait-on": "^8.0.0"
   },

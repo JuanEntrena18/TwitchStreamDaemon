@@ -11,7 +11,7 @@ import { MainContent } from './components/MainContent';
 import { SplashScreen } from './components/SplashScreen';
 import { SetupWizard, isSetupComplete } from './components/SetupWizard';
 import { CommandPalette } from './components/CommandPalette';
-import { APP_VERSION, APP_VERSION_LABEL } from './version';
+import { APP_VERSION, APP_VERSION_LABEL, isTabEnabled } from './version';
 import { ToastProvider } from './contexts/ToastContext';
 import { ChatProvider } from './contexts/ChatContext';
 import { useUiPreferences } from './contexts/UiPreferencesContext';
@@ -231,7 +231,9 @@ export function App() {
       { id: 'config', label: s('configuracion'), items: [
         { id: 'config' as Tab, label: s('configTab') },
       ]},
-    ] as NavSection[];
+    ]
+      .map((sec) => ({ ...sec, items: sec.items.filter((item) => isTabEnabled(item.id)) }))
+      .filter((sec) => sec.items.length > 0) as NavSection[];
   }
 
   const navSections = buildNav();

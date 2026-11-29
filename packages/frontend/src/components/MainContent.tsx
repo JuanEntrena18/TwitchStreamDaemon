@@ -1,8 +1,10 @@
 import { lazy, Suspense } from 'react';
 import type { Tab } from './Sidebar';
 import { TabSkeleton } from './TabSkeleton';
-import { ChatPanel } from './ChatPanel';
+import { isTabEnabled } from '../version';
 import styles from '../App.module.css';
+
+const ChatPanel = lazy(() => import('./ChatPanel').then(m => ({ default: m.ChatPanel })));
 
 const GiveawayPanel = lazy(() => import('./GiveawayPanel').then(m => ({ default: m.GiveawayPanel })));
 const PredictionPanel = lazy(() => import('./PredictionPanel').then(m => ({ default: m.PredictionPanel })));
@@ -61,8 +63,9 @@ class ErrorBoundary extends React.Component<{children: React.ReactNode}, {hasErr
 }
 
 export function MainContent({ activeTab, channel, alwaysOnTop, toggleAlwaysOnTop }: Props) {
+  const safeTab: Tab = isTabEnabled(activeTab) ? activeTab : 'dashboard';
   const panel = (() => {
-    switch (activeTab) {
+    switch (safeTab) {
       case 'dashboard': return <StreamDashboard channel={channel} />;
       case 'tracker':   return <TrackerPanel channel={channel} />;
       case 'security':  return <SecurityPanel channel={channel} />;

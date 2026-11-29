@@ -8,8 +8,32 @@ import { recordSnapshot } from '../kpi/index.js';
 import { logger } from '../logger.js';
 
 let pollInterval: ReturnType<typeof setInterval> | null = null;
+const HUD_CACHE_TTL_MS = 4000;
+const hudCache = new Map<string, { data: HudData | null; at: number }>();
+const hudInFlight = new Map<string, Promise<HudData | null>>();
 
 export async function fetchHud(channelName: string): Promise<HudData | null> {
+  const cacheKey = String(channelName || 'global').trim().toLowerCase();
+  const cached = hudCache.get(cacheKey);
+  if (cached && Date.now() - cached.at < HUD_CACHE_TTL_MS) {
+    return cached.data;
+  }
+  const existing = hudInFlight.get(cacheKey);
+  if (existing) return existing;
+
+  const promise = fetchHudUncached(channelName)
+    .then((data) => {
+      hudCache.set(cacheKey, { data, at: Date.now() });
+      return data;
+    })
+    .finally(() => {
+      hudInFlight.delete(cacheKey);
+    });
+  hudInFlight.set(cacheKey, promise);
+  return promise;
+}
+
+async function fetchHudUncached(channelName: string): Promise<HudData | null> {
   const ytHud = currentYouTubeUser ? await fetchYouTubeHud().catch(() => null) : null;
 
   try {

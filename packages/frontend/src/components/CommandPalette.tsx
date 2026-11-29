@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from '../i18n/context';
 import type { Tab } from './Sidebar';
+import { isTabEnabled } from '../version';
 import styles from './CommandPalette.module.css';
 
 interface CommandItem {
@@ -70,7 +71,7 @@ export function CommandPalette({ isOpen, onClose, onNavigate, onToggleAlwaysOnTo
       }
     ];
 
-    return [...navItems, ...actions];
+    return [...navItems.filter((item) => isTabEnabled(item.id)), ...actions];
   };
 
   const commands = getCommands();
